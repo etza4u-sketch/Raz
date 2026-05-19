@@ -3,6 +3,8 @@ import { Answers, Category, PatientDetails } from '../types';
 import { ANSWER_OPTIONS } from '../constants';
 import { GoogleGenAI } from '@google/genai';
 
+const ANSWER_LOOKUP = Object.fromEntries(ANSWER_OPTIONS.map(opt => [opt.value, opt.text]));
+
 interface SummaryScreenProps {
   answers: Answers;
   categories: Category[];
@@ -103,9 +105,9 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({
       text += `${category.title}\n`;
       category.questions.forEach(question => {
         const answerValue = answers[question.id];
-        const answer = ANSWER_OPTIONS.find(opt => opt.value === answerValue);
+        const answerText = ANSWER_LOOKUP[answerValue];
         text += `${question.id}. ${question.text}\n`;
-        text += `   תשובה: ${answer ? answer.text : 'לא נענה'}\n`;
+        text += `   תשובה: ${answerText || 'לא נענה'}\n`;
       });
       text += `\n`;
     });
@@ -132,8 +134,8 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({
           .map(category => {
             const questionAnswers = category.questions
               .map(q => {
-                const answer = ANSWER_OPTIONS.find(opt => opt.value === answers[q.id]);
-                return `- ${q.text}: ${answer ? answer.text : 'לא נענה'} (ציון: ${answers[q.id]})`;
+                const answerText = ANSWER_LOOKUP[answers[q.id]];
+                return `- ${q.text}: ${answerText || 'לא נענה'} (ציון: ${answers[q.id]})`;
               })
               .join('\n');
             return `**${category.title}**\n${questionAnswers}`;

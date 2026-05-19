@@ -1,6 +1,8 @@
 export interface Question {
   id: number;
   text: string;
+  options: AnswerOption[];
+  correctAnswer: number;
 }
 
 export interface AnswerOption {
@@ -8,9 +10,11 @@ export interface AnswerOption {
   text: string;
 }
 
-export interface Category {
+export interface Lesson {
   id: number;
   title: string;
+  content: string;
+  highlights: string[];
   questions: Question[];
 }
 
@@ -18,10 +22,4 @@ export interface Answers {
   [questionId: number]: number;
 }
 
-export interface PatientDetails {
-  name: string;
-  phone: string;
-  email: string;
-}
-
-export type AppState = 'welcome' | 'patientDetails' | 'questionnaire' | 'summary' | 'resources';
+export type AppState = 'welcome' | 'lesson' | 'quiz' | 'progress';

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Answers, Category, PatientDetails } from '../types';
 import { ANSWER_OPTIONS } from '../constants';
 import { GoogleGenAI } from '@google/genai';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface SummaryScreenProps {
   answers: Answers;
@@ -207,11 +209,11 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({
         `;
         
         const response = await ai.models.generateContent({
-          model: 'gemini-2.5-flash',
+          model: 'gemini-2.0-flash',
           contents: prompt,
         });
 
-        setSummary(response.text);
+        setSummary(response.text || '');
 
       } catch (e: any) {
         console.error(e);
@@ -258,7 +260,7 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({
 
         {/* Overall Score */}
         <div className={`p-4 rounded-lg border-l-4 ${overallScoreDetails.colorClasses.bg} ${overallScoreDetails.colorClasses.border}`}>
-            <h3 className={`text-lg font-bold ${overallScoreDetails.colorClasses.text}`}>ציון כולל: ${overallScoreDetails.label} (${overallScoreDetails.percentage}%)</h3>
+            <h3 className={`text-lg font-bold ${overallScoreDetails.colorClasses.text}`}>ציון כולל: {overallScoreDetails.label} ({overallScoreDetails.percentage}%)</h3>
         </div>
 
         {/* Category Scores Chart */}
@@ -299,7 +301,9 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({
                     <p className="text-red-700 mb-4">{error}</p>
                 </div>
             ) : (
-                <div className="prose prose-slate max-w-none text-right" dangerouslySetInnerHTML={{ __html: summary.replace(/\n/g, '<br />') }} />
+                <div className="prose prose-slate max-w-none text-right markdown-content">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{summary}</ReactMarkdown>
+                </div>
             )}
         </div>
 

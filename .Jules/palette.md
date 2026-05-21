@@ -1,0 +1,3 @@
+## 2025-05-14 - Custom Quiz Options Accessibility
+**Learning:** The custom quiz option buttons were acting as standard buttons without a shared group context. While visually clear, screen readers would not announce them as a set of choices.
+**Action:** Always wrap custom choice lists in a `role="radiogroup"` with an `aria-labelledby` pointing to the question text. Individual choices need `role="radio"` and an explicit `aria-checked` state tied to the component's internal state. Also, standard buttons require `focus-visible` classes to support keyboard navigation explicitly when using custom Tailwind styling.

@@ -45,7 +45,14 @@ const ProgressScreen: React.FC<ProgressScreenProps> = ({ lesson, answers, onRest
           עניתם נכון על {scoreDetails.correctCount} מתוך {scoreDetails.total} שאלות
         </div>
 
-        <div className="w-full bg-slate-200 rounded-full h-4 mt-6">
+        <div
+          className="w-full bg-slate-200 rounded-full h-4 mt-6"
+          role="progressbar"
+          aria-valuenow={scoreDetails.percentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="התקדמות ההצלחה בשאלון"
+        >
           <div
             className="bg-amber-600 h-4 rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${scoreDetails.percentage}%` }}

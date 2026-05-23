@@ -142,7 +142,14 @@ export const QuizScreen: React.FC<{
             שאלה {currentQuestionIndex + 1} מתוך {totalQuestions}
           </span>
         </div>
-        <div className="w-full bg-slate-200 rounded-full h-2.5">
+        <div
+          className="w-full bg-slate-200 rounded-full h-2.5"
+          role="progressbar"
+          aria-valuenow={progressPercentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="התקדמות בשאלון"
+        >
           <div
             className="bg-amber-600 h-2.5 rounded-full transition-all duration-500"
             style={{ width: `${progressPercentage}%` }}
@@ -151,15 +158,21 @@ export const QuizScreen: React.FC<{
       </div>
 
       <div className="bg-white p-6 rounded-2xl border-2 border-amber-100 shadow-md">
-        <p className="text-xl text-slate-800 font-medium mb-6">
+        <p id="question-text" className="text-xl text-slate-800 font-medium mb-6">
           {currentQuestion.text}
         </p>
-        <div className="space-y-3">
+        <div
+          className="space-y-3"
+          role="radiogroup"
+          aria-labelledby="question-text"
+        >
           {currentQuestion.options.map((option) => (
             <button
               key={option.value}
+              role="radio"
+              aria-checked={answers[currentQuestion.id] === option.value}
               onClick={() => handleOptionSelect(option.value)}
-              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 ${
+              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                 answers[currentQuestion.id] === option.value
                   ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
                   : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300'

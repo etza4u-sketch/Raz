@@ -1,0 +1,3 @@
+## 2025-03-08 - Accessible Quiz Option Buttons
+**Learning:** Custom radio button groups (implemented with `button` or `div` elements rather than native `<input type="radio">`) require explicit ARIA roles (`radiogroup` and `radio`) and `aria-checked` attributes to be accessible to screen readers. In localized, RTL contexts like this app, visual cues (like a decorative circle) are insufficient; structural semantics must be added, and decorative icons hidden via `aria-hidden="true"`. Finally, adding `focus-visible` styles is critical for keyboard navigability.
+**Action:** When implementing custom forms or quizzes that mimic native input types, always verify roles and focus states, especially when applying custom visual indicators.

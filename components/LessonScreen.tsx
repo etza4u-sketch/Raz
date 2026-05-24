@@ -154,19 +154,21 @@ export const QuizScreen: React.FC<{
         <p className="text-xl text-slate-800 font-medium mb-6">
           {currentQuestion.text}
         </p>
-        <div className="space-y-3">
+        <div className="space-y-3" role="radiogroup" aria-label="אפשרויות תשובה">
           {currentQuestion.options.map((option) => (
             <button
               key={option.value}
+              role="radio"
+              aria-checked={answers[currentQuestion.id] === option.value}
               onClick={() => handleOptionSelect(option.value)}
-              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 ${
+              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
                 answers[currentQuestion.id] === option.value
                   ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
                   : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center">
-                <span className={`w-6 h-6 rounded-full border-2 ml-3 flex items-center justify-center ${
+                <span aria-hidden="true" className={`w-6 h-6 rounded-full border-2 ml-3 flex items-center justify-center ${
                    answers[currentQuestion.id] === option.value ? 'border-amber-600 bg-amber-600' : 'border-slate-300'
                 }`}>
                   {answers[currentQuestion.id] === option.value && (

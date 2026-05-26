@@ -142,7 +142,13 @@ export const QuizScreen: React.FC<{
             שאלה {currentQuestionIndex + 1} מתוך {totalQuestions}
           </span>
         </div>
-        <div className="w-full bg-slate-200 rounded-full h-2.5">
+        <div
+          className="w-full bg-slate-200 rounded-full h-2.5"
+          role="progressbar"
+          aria-valuenow={Math.round(progressPercentage)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div
             className="bg-amber-600 h-2.5 rounded-full transition-all duration-500"
             style={{ width: `${progressPercentage}%` }}
@@ -159,7 +165,8 @@ export const QuizScreen: React.FC<{
             <button
               key={option.value}
               onClick={() => handleOptionSelect(option.value)}
-              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 ${
+              aria-pressed={answers[currentQuestion.id] === option.value}
+              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
                 answers[currentQuestion.id] === option.value
                   ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
                   : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300'
@@ -190,7 +197,8 @@ export const QuizScreen: React.FC<{
         <button
           onClick={handleNext}
           disabled={!isAnswered}
-          className={`font-bold py-2 px-8 rounded-lg transition-all ${
+          title={!isAnswered ? 'יש לבחור תשובה כדי להמשיך' : undefined}
+          className={`font-bold py-2 px-8 rounded-lg transition-all focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
             isAnswered
               ? 'bg-amber-700 text-white hover:bg-amber-800 shadow-md'
               : 'bg-slate-200 text-slate-400 cursor-not-allowed'

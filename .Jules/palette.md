@@ -1,0 +1,3 @@
+## 2026-05-27 - Focus Indicators and Interactive Elements
+**Learning:** React applications utilizing custom styling like Tailwind often drop default browser focus outlines. Relying solely on `hover` states creates a completely inaccessible experience for keyboard users, particularly in interactive multi-step flows like quizzes. Furthermore, using generic `button` tags as custom radio options without `aria-pressed` or `role="radio"` leaves screen readers without context of selection state.
+**Action:** Always implement explicit `focus-visible` utility classes (e.g., `focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`) on all custom interactive elements, and utilize `aria-pressed` for custom toggle/selection buttons.

@@ -1,0 +1,3 @@
+## 2026-05-28 - ARIA Attributes and Focus Styles for Quiz Elements
+**Learning:** Interactive UI elements built with custom elements (like a div acting as a progress bar) or dynamic buttons representing toggleable options require explicit ARIA roles (e.g., `role="progressbar"`) and states (e.g., `aria-pressed`) for screen readers to convey meaningful context. Similarly, standard buttons customized with utility classes still need explicit keyboard focus indicators (like `focus-visible:ring-2`) to ensure navigation is clear for keyboard users.
+**Action:** Always ensure custom or highly styled interactive elements explicitly declare their role, state, and focus-visible utilities to maintain accessibility standards.

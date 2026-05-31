@@ -1,0 +1,3 @@
+## 2024-05-15 - Interactive Elements Accessibility & Keyboard Support
+**Learning:** Custom UI elements like options or progress bars require explicit `role` (like `progressbar`) and state (like `aria-pressed`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) attributes for screen readers. Buttons serving as selection items must explicitly communicate their active state with `aria-pressed`. Additionally, always specify clear `focus-visible` states to support keyboard navigation.
+**Action:** Add appropriate `role`, `aria-*` state properties, and `focus-visible` classes (e.g. `focus:outline-none focus-visible:ring-2`) to all interactive elements not natively conveying their purpose/state.

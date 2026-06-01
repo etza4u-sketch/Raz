@@ -1,0 +1,3 @@
+## 2024-05-18 - Adding Accessibility to Interactive Tailwind Components
+**Learning:** When building custom interactive elements like quiz options or progress bars using standard `div` or `button` tags with Tailwind CSS, screen readers lack context and keyboard users lose focus visibility without explicit ARIA and state classes.
+**Action:** Always add `role` and `aria-*` attributes (e.g., `role="progressbar"`, `aria-valuenow`, `aria-pressed`) and ensure visible focus states (`focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-500`) for custom UI elements.

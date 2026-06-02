@@ -1,0 +1,3 @@
+## 2025-03-05 - Keyboard Accessibility with Tailwind
+**Learning:** By default, Tailwind's `focus:ring` classes apply styling on both mouse clicks and keyboard navigation, which can lead to unwanted visual noise for mouse users. Also, custom UI elements simulating native controls (like progress bars or selectable options) often miss crucial ARIA attributes.
+**Action:** Always prefer `focus-visible:` utilities over `focus:` for focus rings to ensure they only appear during keyboard navigation. Additionally, explicitly add ARIA roles like `role="progressbar"` and state attributes like `aria-pressed` when building custom interactive components.

@@ -142,7 +142,13 @@ export const QuizScreen: React.FC<{
             שאלה {currentQuestionIndex + 1} מתוך {totalQuestions}
           </span>
         </div>
-        <div className="w-full bg-slate-200 rounded-full h-2.5">
+        <div
+          className="w-full bg-slate-200 rounded-full h-2.5"
+          role="progressbar"
+          aria-valuenow={Math.round(progressPercentage)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div
             className="bg-amber-600 h-2.5 rounded-full transition-all duration-500"
             style={{ width: `${progressPercentage}%` }}
@@ -159,7 +165,8 @@ export const QuizScreen: React.FC<{
             <button
               key={option.value}
               onClick={() => handleOptionSelect(option.value)}
-              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 ${
+              aria-pressed={answers[currentQuestion.id] === option.value}
+              className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
                 answers[currentQuestion.id] === option.value
                   ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
                   : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300'
@@ -183,14 +190,14 @@ export const QuizScreen: React.FC<{
       <div className="flex justify-between items-center pt-6">
         <button
           onClick={handlePrev}
-          className="bg-slate-200 text-slate-700 font-bold py-2 px-8 rounded-lg hover:bg-slate-300 transition-colors"
+          className="bg-slate-200 text-slate-700 font-bold py-2 px-8 rounded-lg hover:bg-slate-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
         >
           {currentQuestionIndex === 0 ? 'חזרה לשיעור' : 'הקודם'}
         </button>
         <button
           onClick={handleNext}
           disabled={!isAnswered}
-          className={`font-bold py-2 px-8 rounded-lg transition-all ${
+          className={`font-bold py-2 px-8 rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
             isAnswered
               ? 'bg-amber-700 text-white hover:bg-amber-800 shadow-md'
               : 'bg-slate-200 text-slate-400 cursor-not-allowed'

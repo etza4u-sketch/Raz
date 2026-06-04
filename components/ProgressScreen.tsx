@@ -45,7 +45,13 @@ const ProgressScreen: React.FC<ProgressScreenProps> = ({ lesson, answers, onRest
           עניתם נכון על {scoreDetails.correctCount} מתוך {scoreDetails.total} שאלות
         </div>
 
-        <div className="w-full bg-slate-200 rounded-full h-4 mt-6">
+        <div
+          className="w-full bg-slate-200 rounded-full h-4 mt-6"
+          role="progressbar"
+          aria-valuenow={scoreDetails.percentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div
             className="bg-amber-600 h-4 rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${scoreDetails.percentage}%` }}
@@ -70,13 +76,13 @@ const ProgressScreen: React.FC<ProgressScreenProps> = ({ lesson, answers, onRest
       <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
         <button
           onClick={onRestart}
-          className="bg-amber-700 text-white font-bold py-3 px-10 rounded-lg hover:bg-amber-800 transition-all shadow-md"
+          className="bg-amber-700 text-white font-bold py-3 px-10 rounded-lg hover:bg-amber-800 transition-all shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
         >
           חזרה לדף הבית
         </button>
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="bg-white text-amber-700 border-2 border-amber-700 font-bold py-3 px-10 rounded-lg hover:bg-amber-50 transition-all"
+          className="bg-white text-amber-700 border-2 border-amber-700 font-bold py-3 px-10 rounded-lg hover:bg-amber-50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
         >
           צפייה בתשובות
         </button>

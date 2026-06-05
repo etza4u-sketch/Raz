@@ -1,0 +1,3 @@
+## 2025-02-23 - Progressive UI Keyboard Accessibility
+**Learning:** In interactive learning apps with quizzes, users often rely on keyboard navigation (tabbing through options). Standard `focus:ring` classes can create messy visuals for mouse users by lingering after a click. Furthermore, custom visual progress bars lack semantic meaning for screen readers.
+**Action:** Use `focus-visible` consistently across all buttons and interactive elements to ensure clear focus states *only* when navigating via keyboard. Additionally, whenever using a `<div>` to visually represent progress, always add `role="progressbar"`, `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to make it meaningful to screen readers.

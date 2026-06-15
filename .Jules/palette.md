@@ -1,0 +1,3 @@
+## 2024-03-05 - Accessibility for custom components
+**Learning:** Custom interactive components like progress bars and option buttons in the QuizScreen lacked screen reader context and proper keyboard focus visibility for RTL layouts. Users relying on keyboard navigation wouldn't see which option they were focusing on.
+**Action:** Always add `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to custom visual progress indicators. For custom buttons functioning like radio/checkboxes, include `aria-pressed` and use explicitly styled focus rings like `focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none` instead of generic `focus:` to avoid lingering focus states for mouse users.

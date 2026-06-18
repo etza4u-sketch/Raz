@@ -1,0 +1,3 @@
+## 2024-06-18 - Keyboard Accessibility and Focus Visible
+**Learning:** Using standard `focus:` utility classes on buttons can leave lingering focus rings after a mouse click, which can be visually confusing. Additionally, custom visual components (like progress bars or selectable options) need explicit ARIA attributes (`role`, `aria-valuenow`, `aria-pressed`, etc.) to provide context to screen readers, as they lack the semantic meaning of native HTML elements.
+**Action:** When styling interactive elements, prefer `focus-visible:` classes over `focus:` to ensure focus rings only appear for keyboard navigation. Always verify that custom UI components have the necessary ARIA attributes to accurately represent their state and purpose to assistive technologies.

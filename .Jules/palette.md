@@ -1,0 +1,3 @@
+## 2024-10-25 - Progress Bar Context & Focus Handling
+**Learning:** Visual progress bars (like those used in quizzes) must have `role="progressbar"` along with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to be meaningful to screen reader users, who otherwise see them as empty divs. Also, using standard `focus:` classes for outline rings often causes them to linger on mouse clicks, leading to confusing UI.
+**Action:** Always add appropriate ARIA roles to visual elements that convey state, and utilize `focus-visible:` utilities instead of `focus:` in Tailwind to ensure a seamless experience for both keyboard and mouse users.

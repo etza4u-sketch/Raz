@@ -1,0 +1,3 @@
+## 2025-03-01 - Focus Visible and Progress Bar ARIA Roles
+**Learning:** Using standard `focus:` classes on buttons in interactive learning apps (like quizzes) creates confusing lingering focus rings for mouse users after they click options. Additionally, visual progress indicators built with `div`s are completely invisible to screen readers without semantic roles.
+**Action:** Always prefer `focus-visible:` utilities over `focus:` for button interactive states to preserve keyboard accessibility without disrupting mouse users. Always add `role="progressbar"` along with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to any visual progress bars built from generic `div` elements.

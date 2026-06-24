@@ -1,0 +1,3 @@
+## 2026-06-24 - Focus Visible and Custom Progress Bars ARIA roles
+**Learning:** Custom 'div' progress bars across LessonScreen and ProgressScreen lack 'role="progressbar"' and aria-values. Quiz option buttons lack 'aria-pressed' to indicate selected state. Also, standard buttons use 'focus:ring' which leaves lingering focus states for mouse users.
+**Action:** Always add 'role="progressbar"', 'aria-valuenow', 'aria-valuemin', and 'aria-valuemax' to custom div-based visual progress bars. Use 'aria-pressed' for toggleable button options, and prefer 'focus-visible:ring' over 'focus:ring' for buttons.

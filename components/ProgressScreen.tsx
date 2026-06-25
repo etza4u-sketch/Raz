@@ -29,7 +29,7 @@ const ProgressScreen: React.FC<ProgressScreenProps> = ({ lesson, answers, onRest
   return (
     <div className="space-y-8 animate-fade-in text-center">
       <div className="bg-amber-100 p-8 rounded-full inline-block shadow-inner mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
@@ -45,7 +45,14 @@ const ProgressScreen: React.FC<ProgressScreenProps> = ({ lesson, answers, onRest
           עניתם נכון על {scoreDetails.correctCount} מתוך {scoreDetails.total} שאלות
         </div>
 
-        <div className="w-full bg-slate-200 rounded-full h-4 mt-6">
+        <div
+          className="w-full bg-slate-200 rounded-full h-4 mt-6"
+          role="progressbar"
+          aria-valuenow={scoreDetails.percentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="ציון מסכם"
+        >
           <div
             className="bg-amber-600 h-4 rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${scoreDetails.percentage}%` }}

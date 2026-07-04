@@ -38,7 +38,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStart }) => {
       <div className="flex flex-col sm:flex-row gap-4">
         <button
           onClick={onStart}
-          className="bg-amber-700 text-white font-bold py-4 px-12 rounded-xl hover:bg-amber-800 focus:outline-none focus:ring-4 focus:ring-amber-500 focus:ring-opacity-50 transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg text-xl"
+          className="bg-amber-700 text-white font-bold py-4 px-12 rounded-xl hover:bg-amber-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 focus-visible:ring-opacity-50 transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg text-xl"
         >
           התחילו ללמוד: מתן תורה
         </button>

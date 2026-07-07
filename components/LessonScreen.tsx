@@ -88,7 +88,7 @@ const LessonScreen: React.FC<LessonScreenProps> = ({ lesson, onStartQuiz }) => {
       <div className="flex justify-center pt-8">
         <button
           onClick={onStartQuiz}
-          className="bg-amber-700 text-white font-bold py-3 px-10 rounded-lg hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all shadow-md text-lg"
+          className="bg-amber-700 text-white font-bold py-3 px-10 rounded-lg hover:bg-amber-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition-all shadow-md text-lg"
         >
           אני מוכן/ה למבחן קצר!
         </button>
@@ -142,7 +142,13 @@ export const QuizScreen: React.FC<{
             שאלה {currentQuestionIndex + 1} מתוך {totalQuestions}
           </span>
         </div>
-        <div className="w-full bg-slate-200 rounded-full h-2.5">
+        <div
+          className="w-full bg-slate-200 rounded-full h-2.5"
+          role="progressbar"
+          aria-valuenow={progressPercentage}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div
             className="bg-amber-600 h-2.5 rounded-full transition-all duration-500"
             style={{ width: `${progressPercentage}%` }}
@@ -159,11 +165,12 @@ export const QuizScreen: React.FC<{
             <button
               key={option.value}
               onClick={() => handleOptionSelect(option.value)}
+              aria-pressed={answers[currentQuestion.id] === option.value}
               className={`w-full text-right p-4 rounded-xl border-2 transition-all duration-200 ${
                 answers[currentQuestion.id] === option.value
                   ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
                   : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300'
-              }`}
+              } focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2`}
             >
               <div className="flex items-center">
                 <span className={`w-6 h-6 rounded-full border-2 ml-3 flex items-center justify-center ${

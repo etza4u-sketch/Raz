@@ -24,6 +24,7 @@ export const QUESTIONS: Question[] = [
       { label: 'כוויה או צריבה', tags: ['cause-burn-scald'] },
       { label: 'חשיפה לקור ולחות', tags: ['worse-cold-damp'] },
       { label: 'ממצא של מסה/גידול שאובחן וטרינרית', tags: ['cause-tumor-mass'] },
+      { label: 'לאחר חיסון (בזיקת זמן ברורה)', tags: ['cause-vaccine-reaction'] },
       { label: 'לא ידוע / התפתחות הדרגתית ללא גורם ברור', tags: [] },
     ],
   },
@@ -37,6 +38,67 @@ export const QUESTIONS: Question[] = [
       { label: 'הדרגתי — לאורך ימים/שבועות/חודשים', tags: [] },
       { label: 'לא ידוע', tags: [] },
     ],
+  },
+
+  // --- היסטוריה רפואית ואיכות חיים ---
+  {
+    id: 'duration',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'כמה זמן הבעיה נמשכת עד כה?',
+    kind: 'single',
+    options: [
+      { label: 'ימים בודדים', tags: [] },
+      { label: 'שבועות', tags: [] },
+      { label: 'חודשים', tags: [] },
+      { label: 'שנה ומעלה / מצב כרוני מתמשך', tags: [] },
+    ],
+  },
+  {
+    id: 'quality-of-life',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'עד כמה המצב פוגע באיכות החיים היומיומית?',
+    kind: 'single',
+    options: [
+      { label: 'קלה — כמעט ואינה משפיעה על התפקוד', tags: [] },
+      { label: 'בינונית — משפיעה חלקית על התפקוד', tags: [] },
+      { label: 'משמעותית — פוגעת מאוד באיכות החיים', tags: [] },
+      { label: 'קשה מאוד — מצב סופני / שיקולי סוף חיים', tags: [] },
+    ],
+  },
+  {
+    id: 'medications',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'האם החיה מקבלת תרופות כלשהן כרגע? (פירוט)',
+    kind: 'text',
+    placeholder: 'לדוגמה: סטרואידים במינון נמוך, אנטיביוטיקה...',
+  },
+  {
+    id: 'supplements',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'האם החיה מקבלת תוספים כלשהם כרגע? (פירוט)',
+    kind: 'text',
+    placeholder: 'לדוגמה: אומגה 3, גלוקוזאמין...',
+  },
+  {
+    id: 'allergies',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'האם ידועות רגישויות/אלרגיות כלשהן?',
+    kind: 'text',
+    placeholder: 'לדוגמה: רגישות לעוף, לחומר חיטוי מסוים...',
+  },
+  {
+    id: 'family-history',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'האם ידועה היסטוריה משפחתית/גזעית של מחלות?',
+    kind: 'text',
+    placeholder: 'לדוגמה: נטייה גזעית לבעיות מפרקים/לב...',
+  },
+  {
+    id: 'prior-treatments',
+    section: 'היסטוריה רפואית ואיכות חיים',
+    text: 'האם נעשה בעבר שימוש בטיפולים אלטרנטיביים, ומה הייתה מידת ההצלחה?',
+    kind: 'text',
+    placeholder: 'לדוגמה: דיקור סיני — הקלה חלקית וזמנית...',
   },
 
   // --- קונסטיטוציה ---
@@ -84,6 +146,29 @@ export const QUESTIONS: Question[] = [
       { label: 'התפתחות גופנית איטית מהמצופה לגיל', tags: ['growth-slow-development'] },
       { label: 'בקיעת שיניים פעילה (גורים/גורות/חתלתולים צעירים)', tags: ['age-teething'] },
       { label: 'לא רלוונטי', tags: [] },
+    ],
+  },
+  {
+    id: 'sun-shade',
+    section: 'קונסטיטוציה',
+    text: 'היכן מעדיפה לשכב — בשמש או בצל?',
+    kind: 'single',
+    options: [
+      { label: 'מחפשת שמש ומקום חם באופן קבוע', tags: ['constitution-chilly', 'wants-warmth'] },
+      { label: 'מחפשת צל ומקום קריר באופן קבוע', tags: ['worse-heat'] },
+      { label: 'אין העדפה בולטת', tags: [] },
+    ],
+  },
+  {
+    id: 'baseline-activity',
+    section: 'קונסטיטוציה',
+    text: 'רמת פעילות בסיסית (גם כשבריאה, לא רק כרגע)',
+    kind: 'single',
+    options: [
+      { label: 'אנרגטית מאוד, קשה לה לשבת במקום אחד', tags: ['temperament-restless-position'] },
+      { label: 'שקטה/עצלה, לא ממש מתלהבת ממאמץ גופני', tags: ['temperament-lazy', 'constitution-overweight-sluggish'] },
+      { label: 'אוהבת מאמץ גופני נמרץ ומשתפרת ממנו', tags: ['better-vigorous-exercise'] },
+      { label: 'רגילה', tags: [] },
     ],
   },
 
@@ -138,6 +223,50 @@ export const QUESTIONS: Question[] = [
       { label: 'אי-שקט/חרדה כללית ללא סיבה ברורה', tags: ['temperament-anxious'] },
       { label: 'פאניקה/בהלה קיצונית ברגעים מסוימים', tags: ['temperament-panic'] },
       { label: 'ללא פחדים בולטים', tags: [] },
+    ],
+  },
+  {
+    id: 'strangers-protectiveness',
+    section: 'אופי והתנהגות',
+    text: 'תגובה לזרים ולמצבים לא מוכרים',
+    kind: 'single',
+    options: [
+      { label: 'חברותית ובטוחה עם זרים', tags: [] },
+      { label: 'חוששת/נרתעת מזרים', tags: ['temperament-timid'] },
+      { label: 'מגוננת/טריטוריאלית — עלולה לנבוח או לתקוף כשמרגישה איום', tags: ['temperament-dominant-aggressive'] },
+      { label: 'אדישה/לא מגיבה כלל לזרים', tags: ['temperament-indifferent-unusual'] },
+    ],
+  },
+  {
+    id: 'vet-behavior',
+    section: 'אופי והתנהגות',
+    text: 'האם מתנהגת אחרת אצל הווטרינר, ואיך?',
+    kind: 'single',
+    options: [
+      { label: 'רועדת/חרדה כבר לפני ההגעה לקליניקה (חרדת ציפייה)', tags: ['temperament-anticipatory-anxiety'] },
+      { label: 'הופכת תוקפנית רק שם, שלא כרגיל לה', tags: ['temperament-aggressive-when-ill'] },
+      { label: 'מתנהגת כרגיל', tags: [] },
+    ],
+  },
+  {
+    id: 'reprimand-reaction',
+    section: 'אופי והתנהגות',
+    text: 'תגובה לנזיפה',
+    kind: 'single',
+    options: [
+      { label: 'שומרת טינה/מתרחקת לזמן ממושך אחרי נזיפה ("ברוגז")', tags: ['temperament-suppressed-anger', 'temperament-indignant'] },
+      { label: 'מטילה שתן מפחד/כניעות', tags: ['symptom-submissive-urination'] },
+      { label: 'שוכחת מיד וממשיכה כרגיל', tags: [] },
+    ],
+  },
+  {
+    id: 'ritualistic-behavior',
+    section: 'אופי והתנהגות',
+    text: 'האם מפגינה התנהגויות טקסיות/כפייתיות (ליקוק חוזר, בדיקות חוזרות, שגרות נוקשות שאינן ניתנות לשינוי)?',
+    kind: 'single',
+    options: [
+      { label: 'כן, באופן בולט', tags: ['behavior-ritualistic'] },
+      { label: 'לא', tags: [] },
     ],
   },
   {
@@ -300,6 +429,7 @@ export const QUESTIONS: Question[] = [
     text: 'תאר/י במילים שלך את הדבר הכי מוזר, ייחודי או יוצא-דופן שבעל החיים מפגין — גם אם נראה לא קשור למחלה עצמה',
     helper: 'לפי עקרון ה-MSMV (Minimum Syndrome Maximum Value): הצלבת הסימפטום הפיזי עם סימפטום פקוליארי (ייחודי לפרט) היא לרוב המפתח לבחירת הרמדי המדויקת — גם ללא היסטוריה רפואית מלאה.',
     kind: 'text',
+    placeholder: 'לדוגמה: מפחדת בכל פעם שמרימים אותה מהשולחן, גם כשאין כאב נראה לעין...',
   },
 ];
 

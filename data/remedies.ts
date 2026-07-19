@@ -225,9 +225,9 @@ export const REMEDIES: Remedy[] = [
     tags: [
       'temperament-anxious', 'worse-after-midnight', 'constitution-chilly',
       'thirst-frequent-small-sips', 'symptom-vomiting-diarrhea-acute', 'symptom-rapid-exhaustion',
-      'temperament-fastidious',
+      'temperament-fastidious', 'behavior-ritualistic',
     ],
-    peculiarKeywords: ['אחרי חצות', 'חרדה', 'הקאות', 'שלשול חד', 'תשישות', 'קר לו'],
+    peculiarKeywords: ['אחרי חצות', 'חרדה', 'הקאות', 'שלשול חד', 'תשישות', 'קר לו', 'טקסי', 'כפייתי'],
     potencyGuidance: {
       acute: 'פוטנץ בינונית (30CH) בתדירות גבוהה במצבי הרעלה/שלשול חד; מעקב צמוד להתייבשות.',
       chronic: 'LM במצבי חרדה כרונית או רגישות עיכולית חוזרת.',
@@ -539,6 +539,29 @@ export const REMEDIES: Remedy[] = [
     potencyGuidance: {
       acute: 'פוטנץ בינונית מיד לאחר נשיכה/דקירה, כולל לפני/אחרי מתן טיפול נגד טטנוס לפי הצורך הווטרינרי.',
       chronic: 'פחות טיפוסית לכרוני, אלא אם נותרה נטייה דלקתית ממקום הפציעה.',
+    },
+  },
+  {
+    id: 'thuja',
+    latinName: 'Thuja Occidentalis',
+    hebrewName: 'תויה אוקסידנטליס',
+    kingdom: 'צמחי',
+    keynotes: [
+      'הרמדי המרכזית ל"וקסינוזיס" — מחלה כרונית המתפתחת בזיקת זמן לאחר חיסון',
+      'יבלות וגידולים (במיוחד בצורת "כרובית") — בעיקר במעברי עור-רירית',
+      'עור ופרווה שמנוניים, ריח גוף חריג',
+      'אופי סגור, חשאי, נסוג — "כאילו יש לו סוד"; רגישות במגע באזורים נגועים',
+    ],
+    organotropism: ['עור ורירית', 'מערכת חיסון', 'מערכת רבייה'],
+    tags: [
+      'cause-vaccine-reaction', 'symptom-warts-growths', 'symptom-oily-skin',
+      'temperament-secretive-reserved',
+    ],
+    peculiarKeywords: ['יבלת', 'יבלות', 'אחרי חיסון', 'וקסינוזיס', 'עור שמנוני', 'מתחבא', 'סגור באופיו', 'כרובית'],
+    potencyGuidance: {
+      acute: 'פוטנץ בינונית בסמיכות זמן לחיסון אם מתפתחת תגובה חריגה.',
+      chronic: 'LM לניהול "וקסינוזיס" כרונית ולטיפול ביבלות/גידולים חוזרים לאחר הסרה כירורגית.',
+      special: 'יש לשקול רמדי זו בזהירות יתרה במקרים בהם בוצעה הסרה כירורגית חוזרת של יבלות — ראו אזהרת הדיכוי (Suppression) והתמרה ממאירה במאמרי המקור.',
     },
   },
 ];

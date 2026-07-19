@@ -31,6 +31,7 @@ export interface Question {
   helper?: string;
   kind: QuestionKind;
   options?: QuestionOption[];
+  placeholder?: string;
 }
 
 export interface Answers {

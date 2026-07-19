@@ -19,6 +19,15 @@ const ResultsScreen: React.FC<Props> = ({ animal, answers, onRestart, onEditAnsw
   const matches = useMemo(() => computeMatches(animal, answers), [animal, answers]);
   const topMatches = matches.slice(0, 3);
   const onsetSudden = answers['onset-speed'] === 'פתאומי וחריף — תוך שעות';
+  const isEndOfLife = answers['quality-of-life'] === 'קשה מאוד — מצב סופני / שיקולי סוף חיים';
+
+  const clinicalContextFields: { label: string; value: string }[] = [
+    { label: 'תרופות נוכחיות', value: answers['medications'] as string },
+    { label: 'תוספים', value: answers['supplements'] as string },
+    { label: 'רגישויות/אלרגיות', value: answers['allergies'] as string },
+    { label: 'היסטוריה משפחתית/גזעית', value: answers['family-history'] as string },
+    { label: 'טיפולים אלטרנטיביים קודמים', value: answers['prior-treatments'] as string },
+  ].filter(f => f.value && f.value.trim().length > 0);
 
   return (
     <div className="space-y-8">
@@ -98,6 +107,29 @@ const ResultsScreen: React.FC<Props> = ({ animal, answers, onRestart, onEditAnsw
               </div>
             );
           })}
+        </div>
+      )}
+
+      {clinicalContextFields.length > 0 && (
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm text-slate-700 space-y-1">
+          <p className="font-bold text-slate-800 mb-1">🗂️ רקע קליני שנרשם (לעיון הווטרינר/ההומאופת)</p>
+          {clinicalContextFields.map(f => (
+            <p key={f.label}><span className="font-medium">{f.label}:</span> {f.value}</p>
+          ))}
+          <p className="text-xs text-slate-500 pt-1">
+            יש להעביר מידע זה לווטרינר/הומאופת המטפל, בפרט לבדיקת אינטראקציות אפשריות עם טיפול קיים.
+          </p>
+        </div>
+      )}
+
+      {isEndOfLife && (
+        <div className="bg-violet-50 border border-violet-200 rounded-2xl p-4 text-sm text-violet-900 space-y-1">
+          <p className="font-bold">🕊️ ליווי במצב סופני</p>
+          <p>
+            כאשר המצב מוגדר כסופני, מטרת הטיפול ההומאופתי עשויה לעבור מריפוי להקלה ולליווי — לאפשר "מעבר חלק",
+            הפחתת סבל ותמיכה בכוח החיוני עד קצה, ולעיתים כחלופה מכבדת להמתת חסד אקטיבית. זהו תהליך רגיש
+            הדורש ליווי צמוד של וטרינר וליווי רגשי לבעלים, ולא החלטה שיש לקבל על סמך כלי זה בלבד.
+          </p>
         </div>
       )}
 

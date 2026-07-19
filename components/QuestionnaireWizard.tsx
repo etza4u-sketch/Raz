@@ -47,7 +47,7 @@ const QuestionBlock: React.FC<{
           onChange={e => onChange(e.target.value)}
           rows={4}
           className="w-full rounded-lg border border-slate-300 p-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-          placeholder="לדוגמה: מפחדת בכל פעם שמרימים אותה מהשולחן, גם כשאין כאב נראה לעין..."
+          placeholder={question.placeholder ?? ''}
         />
       </div>
     );

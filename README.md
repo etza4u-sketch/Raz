@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# מנתח שאלונים הומאופתיים וטרינריים
 
-# Run and deploy your AI Studio app
+אפליקציית React + TypeScript לניתוח אנמנזה הומאופתית-וטרינרית לפי מתודולוגיית M.A.S.H
+ועקרון ה-MSMV (Minimum Syndrome Maximum Value), ולהמלצה על רמדי הומאופתית מתאימה
+לבעל החיים — כולל הנחיית דינמיזציה (פוטנץ) ועקרונות מעקב קליני.
 
-This contains everything you need to run your app locally.
+מנוע ההתאמה הוא מבוסס-כללים (rule-based) ורץ כולו בצד הלקוח, ללא תלות ב-API חיצוני
+של בינה מלאכותית — כדי לשמור על עקביות ושקיפות בהמלצות בתחום רגיש כמו בריאות בעלי חיים.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1VJv_2JNsl7OzvTZO-sfMT_6d6zsTjKrO
+**⚠️ הבהרה:** הכלי הוא סיוע קליני/לימודי בלבד ואינו תחליף לאבחנה וטרינרית, לבדיקה
+גופנית או לייעוץ עם וטרינר/הומאופת וטרינרי מוסמך.
 
-## Run Locally
+## הרצה מקומית
 
-**Prerequisites:**  Node.js
+**דרישות מקדימות:** Node.js
 
-
-1. Install dependencies:
+1. התקנת תלויות:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. הרצת האפליקציה:
    `npm run dev`
+3. בנייה לפרודקשן:
+   `npm run build`
+
+## מבנה הפרויקט
+
+- `data/remedies.ts` — מאגר הרמדי ההומאופתיות (מטריה מדיקה מקוצרת) עם תגיות התאמה.
+- `data/questionnaire.ts` — שאלות האנמנזה, מאורגנות בסעיפים לפי עקרונות M.A.S.H.
+- `utils/matchEngine.ts` — מנוע הניקוד המצליב בין תשובות השאלון לרמדי המתאימה.
+- `components/` — מסכי האשף: פרטי חיה, שאלון, ותוצאות.

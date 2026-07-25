@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>רז שץ — בלוג תמיכה טכנית</title>
+<style>
+  :root {
+    --bg: #edefea;
+    --paper: #fbfbf8;
+    --ink: #1d2320;
+    --ink-soft: #4b544e;
+    --primary: #1b4b4a;
+    --primary-ink: #ffffff;
+    --accent: #c1703c;
+    --border: rgba(27, 75, 74, 0.14);
+    --shadow: 0 1px 2px rgba(20, 30, 28, 0.06), 0 8px 24px -12px rgba(20, 30, 28, 0.18);
+
+    --tag-maintenance-bg: rgba(27, 75, 74, 0.12);
+    --tag-maintenance-ink: #14504e;
+    --tag-security-bg: rgba(163, 68, 51, 0.12);
+    --tag-security-ink: #8a3826;
+    --tag-guidance-bg: rgba(179, 130, 34, 0.14);
+    --tag-guidance-ink: #8a6318;
+    --tag-service-bg: rgba(60, 82, 110, 0.13);
+    --tag-service-ink: #364b64;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101f1e;
+      --paper: #16302e;
+      --ink: #e7ece8;
+      --ink-soft: #a9b6b0;
+      --primary: #4f9e97;
+      --primary-ink: #08201e;
+      --accent: #e39a5f;
+      --border: rgba(231, 236, 232, 0.14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+
+      --tag-maintenance-bg: rgba(79, 158, 151, 0.18);
+      --tag-maintenance-ink: #8fd4cb;
+      --tag-security-bg: rgba(224, 122, 98, 0.18);
+      --tag-security-ink: #eba190;
+      --tag-guidance-bg: rgba(224, 175, 84, 0.2);
+      --tag-guidance-ink: #f0c983;
+      --tag-service-bg: rgba(126, 158, 196, 0.2);
+      --tag-service-ink: #adc5e3;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #101f1e;
+    --paper: #16302e;
+    --ink: #e7ece8;
+    --ink-soft: #a9b6b0;
+    --primary: #4f9e97;
+    --primary-ink: #08201e;
+    --accent: #e39a5f;
+    --border: rgba(231, 236, 232, 0.14);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+
+    --tag-maintenance-bg: rgba(79, 158, 151, 0.18);
+    --tag-maintenance-ink: #8fd4cb;
+    --tag-security-bg: rgba(224, 122, 98, 0.18);
+    --tag-security-ink: #eba190;
+    --tag-guidance-bg: rgba(224, 175, 84, 0.2);
+    --tag-guidance-ink: #f0c983;
+    --tag-service-bg: rgba(126, 158, 196, 0.2);
+    --tag-service-ink: #adc5e3;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #edefea;
+    --paper: #fbfbf8;
+    --ink: #1d2320;
+    --ink-soft: #4b544e;
+    --primary: #1b4b4a;
+    --primary-ink: #ffffff;
+    --accent: #c1703c;
+    --border: rgba(27, 75, 74, 0.14);
+    --shadow: 0 1px 2px rgba(20, 30, 28, 0.06), 0 8px 24px -12px rgba(20, 30, 28, 0.18);
+
+    --tag-maintenance-bg: rgba(27, 75, 74, 0.12);
+    --tag-maintenance-ink: #14504e;
+    --tag-security-bg: rgba(163, 68, 51, 0.12);
+    --tag-security-ink: #8a3826;
+    --tag-guidance-bg: rgba(179, 130, 34, 0.14);
+    --tag-guidance-ink: #8a6318;
+    --tag-service-bg: rgba(60, 82, 110, 0.13);
+    --tag-service-ink: #364b64;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: var(--primary);
+    color: var(--primary-ink);
+    padding: 3.2rem 1.5rem 3.6rem;
+    text-align: center;
+  }
+
+  .hero-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+    margin-bottom: 1.1rem;
+  }
+
+  .brand-mark {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    font-weight: 700;
+    margin: 0 0 0.7rem;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: color-mix(in srgb, var(--primary-ink) 82%, transparent);
+    text-wrap: balance;
+  }
+
+  main {
+    max-width: 700px;
+    margin: -1.8rem auto 0;
+    padding: 0 1.25rem 4rem;
+  }
+
+  .post {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+    overflow: hidden;
+  }
+
+  .post summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.35rem 1.5rem;
+    display: block;
+  }
+
+  .post summary::-webkit-details-marker { display: none; }
+
+  .post summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .post-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .post[data-tag="maintenance"] .tag-chip { background: var(--tag-maintenance-bg); color: var(--tag-maintenance-ink); }
+  .post[data-tag="security"] .tag-chip { background: var(--tag-security-bg); color: var(--tag-security-ink); }
+  .post[data-tag="guidance"] .tag-chip { background: var(--tag-guidance-bg); color: var(--tag-guidance-ink); }
+  .post[data-tag="service"] .tag-chip { background: var(--tag-service-bg); color: var(--tag-service-ink); }
+
+  .post time {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .post-excerpt {
+    margin: 0 0 0.9rem;
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+    max-width: 62ch;
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .chevron {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .post[open] .chevron { transform: rotate(180deg); }
+
+  .post-body {
+    padding: 0 1.5rem 1.6rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.1rem;
+  }
+
+  .post-body p {
+    margin: 0 0 0.9rem;
+    max-width: 64ch;
+  }
+
+  .post-body p:last-child { margin-bottom: 0; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chevron { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="brand"><span class="brand-mark">💻</span>רז שץ · תמיכה טכנית</span>
+    <h1>הבלוג של רז שץ</h1>
+    <p>טיפים פרקטיים לתחזוקת המחשב, הגנה דיגיטלית ושימוש בטוח בטכנולוגיה — בשפה פשוטה.</p>
+  </div>
+</header>
+
+<main id="posts"></main>
+
+<footer>© 2026 רז שץ. כל הזכויות שמורות.</footer>
+
+<script src="src/data/articles.js"></script>
+<script>
+  const TAG_SLUG = {
+    'slow-computer-signs': 'maintenance',
+    'cyber-hygiene-basics': 'security',
+    'seniors-and-technology': 'guidance',
+    'remote-support-vs-onsite': 'service',
+  };
+
+  const HEBREW_MONTHS = [
+    'בינואר', 'בפברואר', 'במרץ', 'באפריל', 'במאי', 'ביוני',
+    'ביולי', 'באוגוסט', 'בספטמבר', 'באוקטובר', 'בנובמבר', 'בדצמבר',
+  ];
+
+  function formatHebrewDate(iso) {
+    const [year, month, day] = iso.split('-').map(Number);
+    return `${day} ${HEBREW_MONTHS[month - 1]} ${year}`;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+  }
+
+  const container = document.getElementById('posts');
+
+  ARTICLES.forEach((post) => {
+    const article = document.createElement('article');
+    article.className = 'post';
+    article.dataset.tag = TAG_SLUG[post.id] || 'maintenance';
+
+    const paragraphs = post.content.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+
+    article.innerHTML = `
+      <details>
+        <summary>
+          <div class="post-head">
+            <span class="tag-chip">${post.icon} ${escapeHtml(post.category)}</span>
+            <time datetime="${post.date}">${formatHebrewDate(post.date)}</time>
+          </div>
+          <h2 class="post-title">${escapeHtml(post.title)}</h2>
+          <p class="post-excerpt">${escapeHtml(post.excerpt)}</p>
+          <span class="read-more">קריאת המאמר המלא <span class="chevron">⌄</span></span>
+        </summary>
+        <div class="post-body">${paragraphs}</div>
+      </details>
+    `;
+
+    container.appendChild(article);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "מורה נבוכים: לימוד תנ\"ך",
+  "short_name": "לימוד תנ\"ך",
+  "description": "אפליקציה אינטראקטיבית ללימוד תנ\"ך, החל ממעמד הר סיני ומתן תורה",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e293b",
+  "dir": "rtl",
+  "lang": "he",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
